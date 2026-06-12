@@ -3,8 +3,16 @@
 Frontend for TaskFlow, a task management application. Built with **Next.js 16
 (App Router, TypeScript) and Tailwind CSS v4**.
 
-Companion backend (NestJS + PostgreSQL): **task-manager-api** — deploy it
-separately and point `NEXT_PUBLIC_API_URL` at it.
+Companion backend (NestJS + PostgreSQL):
+[task-manager-api](https://github.com/ajayvaghela362560/task-manager-api) —
+deploy it separately and point `NEXT_PUBLIC_API_URL` at it.
+
+## Live demo
+
+**App:** https://task-manager-web-007.vercel.app
+
+The backing API runs on Render's free tier and sleeps when idle — the first request
+after a quiet period (e.g. the first login) can take ~30s.
 
 ## Features
 
