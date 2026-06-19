@@ -20,6 +20,7 @@ const PAGE_SIZE = 8;
 interface Filters {
   status: string;
   search: string;
+  priority: string;
   sortBy: string;
   order: string;
   page: number;
@@ -43,6 +44,7 @@ export default function TasksPage() {
   const [filters, setFilters] = useState<Filters>({
     status: "",
     search: "",
+    priority: "",
     sortBy: "created_at",
     order: "desc",
     page: 1,
@@ -77,6 +79,7 @@ export default function TasksPage() {
     const p = new URLSearchParams();
     if (filters.status) p.set("status", filters.status);
     if (filters.search) p.set("search", filters.search);
+    if (filters.priority) p.set("priority", filters.priority);
     p.set("sortBy", filters.sortBy);
     p.set("order", filters.order);
     p.set("page", String(filters.page));
@@ -208,6 +211,18 @@ export default function TasksPage() {
             <option value="in_progress">In progress</option>
             <option value="done">Done</option>
           </select>
+
+          <select
+            aria-label="Filter by priority"
+            className={inputClass}
+            value={filters.priority}
+            onChange={(e) => setFilters((f) => ({ ...f, priority: e.target.value, page: 1 }))}
+          >
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+
           <select
             aria-label="Sort tasks"
             className={inputClass}

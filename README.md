@@ -64,9 +64,6 @@ and the production build on every push.
 Because `NEXT_PUBLIC_*` variables are inlined at build time, redeploy after
 changing it.
 
-A [Dockerfile](Dockerfile) (standalone output) is also included if you prefer
-deploying to any container host instead.
-
 ## Notes and trade-offs
 
 - **JWT in localStorage** — simple persisted sessions; an httpOnly cookie

@@ -1,5 +1,5 @@
 export const TITLE_MAX = 200;
-export const DESCRIPTION_MAX = 5000;
+export const DESCRIPTION_MAX = 100;
 export const PASSWORD_MIN = 8;
 
 export interface TaskFormValues {
